@@ -67,6 +67,7 @@ export function ShortcutsSheet({
               )}
               <Row label="Go home">G H</Row>
               <Row label="Use with agents">G A</Row>
+              <Row label="Privacy">G P</Row>
               {MODULES.slice(0, 9).map((entry, index) => (
                 <Row key={entry.slug} label={`Open ${entry.name}`}>
                   G {index + 1}

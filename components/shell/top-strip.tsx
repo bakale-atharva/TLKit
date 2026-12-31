@@ -38,7 +38,9 @@ export function TopStrip() {
       ? "Home"
       : pathname === "/agents"
         ? "Use with agents"
-        : pathname.startsWith("/sign-in")
+        : pathname === "/privacy"
+          ? "Privacy"
+          : pathname.startsWith("/sign-in")
           ? "Sign in"
           : pathname.startsWith("/sign-up")
             ? "Create account"

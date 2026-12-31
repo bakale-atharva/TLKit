@@ -79,6 +79,9 @@ export function CommandCenter({ children }: { children: React.ReactNode }) {
         case "agents":
           router.push("/agents");
           break;
+        case "privacy":
+          router.push("/privacy");
+          break;
         case "tool": {
           const entry = MODULES[action.index];
           if (entry !== undefined) router.push(moduleHref(entry));

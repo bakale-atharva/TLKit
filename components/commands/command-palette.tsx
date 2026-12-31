@@ -7,6 +7,7 @@ import {
   type LucideIcon,
   MonitorIcon,
   MoonIcon,
+  ShieldCheckIcon,
   SunIcon,
   TerminalIcon,
   WrenchIcon,
@@ -90,6 +91,7 @@ function PaletteBody({
               run: go(moduleHref(entry)),
             })),
             { label: "Use with agents", icon: TerminalIcon, hint: "G A", run: go("/agents") },
+            { label: "Privacy", icon: ShieldCheckIcon, hint: "G P", run: go("/privacy") },
           ]}
         />
         <Group
