@@ -21,6 +21,9 @@ import {
   type Preset,
 } from "@/modules/humanizer/engine";
 import { PRESETS } from "@/modules/humanizer/profile/presets";
+import { DEFAULT_VOICE } from "@/modules/humanizer/profile/default";
+import { leanOn } from "@/modules/humanizer/profile/learn";
+import { useVoiceProfile } from "@/modules/humanizer/profile/store";
 import { FigureStrip } from "./figure-strip";
 import { FlagRows } from "./flag-rows";
 import { PresetControl } from "./preset-control";
@@ -60,6 +63,9 @@ function isTyping(target: EventTarget | null): boolean {
 
 export function HumanizerWorkspace() {
   const singleKeys = useSingleKeys();
+  const storedVoice = useVoiceProfile();
+  const effectiveVoice =
+    storedVoice.source === "custom" ? leanOn(storedVoice.profile, DEFAULT_VOICE) : DEFAULT_VOICE;
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastG = useRef(-Infinity);
@@ -101,7 +107,7 @@ export function HumanizerWorkspace() {
         return;
       }
       try {
-        const result = humanize(source, { preset: nextPreset });
+        const result = humanize(source, { preset: nextPreset, profile: effectiveVoice });
         const applied = applyEdits(source, result.edits);
         setRuntimeError(null);
         setRun({
@@ -129,7 +135,7 @@ export function HumanizerWorkspace() {
         });
       }
     },
-    [preset, text],
+    [effectiveVoice, preset, text],
   );
 
   function onPresetChange(next: Preset) {
