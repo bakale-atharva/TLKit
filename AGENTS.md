@@ -5,9 +5,8 @@ A free, public toolkit. Each tool is a module. See [the design](docs/superpowers
 ## Conventions
 
 - No `src` directory: `app/`, `components/`, `lib/`, `modules/` and `mcp/` sit at the repo root.
-- Tests use Node's built-in runner (`node:test`, `node:assert/strict`), never Vitest. Put `name.test.ts` beside `name.ts`.
-- Node runs those files directly, so any `.ts` file a test reaches imports other files by relative path with the extension (`./format.ts`), not through `@/`, and uses no JSX.
-- Before a pull request: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+- No test files or test framework. `pnpm lint` and `pnpm build` (which also checks types) are the only gates. Try changes in the real app before a pull request.
+- Node runs `scripts/`, `mcp/` and the engine directly, so those files import each other by relative path with the extension (`./types.ts`), not through `@/`, and use no JSX.
 - Phase 0 is on `main`. Every later phase is its own branch and pull request, and every numbered pointer is its own commit.
 
 ## Design
