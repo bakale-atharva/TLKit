@@ -66,7 +66,8 @@ Adding a module later means one folder, one route and one registry entry; its `m
    - "not just X but Y", and trailing "-ing" clauses
    - em dash overuse
    - contractions
-   - rhythm: split long sentences at safe conjunctions, join short neighbours
+   - phrasing: spoken wording for written ("noticed no app" -> "didn't see an app"); never in College
+   - rhythm: split long sentences at safe conjunctions, join short neighbours; outside College, also give ", though ...", "with no ..." and "a developer who ..." their own sentence
    - vague claims, unnamed sources, rule-of-three lists: **flag only**
 3. **Select:** apply only high-confidence edits. Where several are valid, choose the one closest to the profile (sentence length mean and spread, contraction rate, word frequency). Ties resolve in a fixed order, so output is deterministic.
 4. **Verify:** compare locked items before and after. Revert any edit that changes a fact, a negation or a qualifier such as "may" or "only".
@@ -85,7 +86,7 @@ Chat is not essay writing, so presets control how strongly it applies:
 | Preset | Voice strength | Contractions | Notes |
 |---|---|---|---|
 | Posts | high | yes | casual openers kept, never inserted |
-| Emails | medium | yes | keeps greetings and politeness |
+| Emails | high | yes | keeps greetings and politeness |
 | Articles | medium | yes | headings and lists untouched |
 | College | low | no | formal; citations locked; reminder to follow the college's AI rules |
 
