@@ -1,7 +1,5 @@
-export default function Home() {
-  return (
-    <main>
-      <h1>TLKit</h1>
-    </main>
-  );
+import { PageHeader } from "@/components/page-header";
+
+export default function HomePage() {
+  return <PageHeader title="Tools" />;
 }
