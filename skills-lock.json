@@ -1,10 +1,38 @@
 {
   "skills": {
+    "better-accessibility": {
+      "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6",
+      "computedHash": "de0c2a3c51a13f64f17f534837a21539a5b30bb9c3e825bb5022667abb68638f",
+      "skillPath": "skills/better-accessibility/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "build-mcp-server": {
+      "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "computedHash": "cb57872eb4a6129b5c621dc7f35558a35612c96e43f212a13abfa55797cbbb65",
+      "skillPath": "plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md",
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
       "computedHash": "dbae978a235df400b15918518c12b274a8d31665b0f4114ecfd1154d0e5d6ae1",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
+      "computedHash": "84d58620a9efa3a0d8aff5b6f85cad725658b687d609d4d08150421a118a1c8e",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
       "sourceType": "github"
     }
   },
