@@ -1,9 +1,11 @@
 "use client";
 
-import { MenuIcon } from "lucide-react";
+import { CommandIcon, MenuIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useCommandCenter } from "@/components/commands/command-center";
 import { Button } from "@/components/ui/button";
+import { CommandKeys, Hint } from "@/components/ui/kbd";
 import { Overlay, OverlayContent, OverlayTrigger } from "@/components/ui/overlay";
 import { findModule } from "@/modules/registry";
 import { SidebarContent } from "./sidebar";
@@ -28,10 +30,11 @@ function NavigationSheet() {
 }
 
 export function TopStrip() {
+  const { openCommands } = useCommandCenter();
   const pathname = usePathname();
   const place = pathname === "/" ? "Home" : findModule(pathname)?.name;
   return (
-    <div className="@container/top sticky top-0 z-40 shrink-0 border-b border-rule bg-background">
+    <header className="@container/top sticky top-0 z-40 shrink-0 border-b border-rule bg-background">
       <div className="flex h-12 items-center gap-2 px-3 @3xl/top:px-6">
         <NavigationSheet />
         <span className="signal-label hidden @md/top:inline">Toolkit</span>
@@ -45,8 +48,23 @@ export function TopStrip() {
         )}
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={openCommands}
+            aria-keyshortcuts="Meta+K Control+K"
+            className="h-[38px] rounded-none font-normal md:h-8"
+          >
+            <CommandIcon aria-hidden />
+            <span className="sr-only @md/top:not-sr-only">Commands</span>
+            <span className="hidden @xl/top:inline">
+              <Hint>
+                <CommandKeys />
+              </Hint>
+            </span>
+          </Button>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
