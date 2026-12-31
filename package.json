@@ -10,7 +10,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings 0"
+    "lint": "eslint --max-warnings 0",
+    "mcp:stdio": "node mcp/stdio.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
