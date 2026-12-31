@@ -1,4 +1,5 @@
 import { CONTRACTED, NEGATIVE_CONTRACTIONS, PRONOUN_CONTRACTIONS } from "./lexicon/contractions.ts";
+import { capitalise } from "./rules/shared.ts";
 import type { Range, Sentence } from "./types.ts";
 
 export type Contraction = { range: Range; replacement: string };
@@ -53,8 +54,4 @@ export function findContractions({ terms, text, range }: Sentence): Contraction[
 
 export function countContracted({ terms }: Sentence): number {
   return terms.filter((term) => CONTRACTED.test(term.lower)).length;
-}
-
-export function capitalise(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
 }
