@@ -1,5 +1,5 @@
 import type { Candidate, Sentence } from "../types.ts";
-import { capitalise, isClause, isFiniteVerb, isLocked, type Rule } from "./shared.ts";
+import { capitalise, endsInClause, isClause, isFiniteVerb, isLocked, type Rule } from "./shared.ts";
 
 /** Opens a clause that the rest of the sentence depends on, so the sentence must stay whole. */
 const DEPENDENT_START =
@@ -7,8 +7,9 @@ const DEPENDENT_START =
 /** Words that reach across an "and", tying both halves together. */
 const TIES = /\b(?:both|either|neither|whether|between|so that|not only|that)\b/i;
 
-const MIN_HALF_WORDS = 6;
-const LONGEST_PLAIN_SENTENCE = 24;
+const MIN_HALF_WORDS = 5;
+const LONGEST_FORMAL_SENTENCE = 24;
+const LONGEST_PLAIN_SENTENCE = 16;
 const SHORT_SENTENCE = 6;
 
 const SPLITS: Readonly<Record<string, { formal: string; plain: string }>> = {
@@ -21,7 +22,9 @@ const SPLITS: Readonly<Record<string, { formal: string; plain: string }>> = {
 export const rhythm: Rule = ({ text, sentences, locks, preset, voice }) => {
   const candidates: Candidate[] = [];
   const { mean, sd } = voice.sentenceLength;
-  const longest = Math.max(LONGEST_PLAIN_SENTENCE, Math.round(mean + 2 * sd));
+  const longest = preset.formal
+    ? Math.max(LONGEST_FORMAL_SENTENCE, Math.round(mean + 2 * sd))
+    : Math.max(LONGEST_PLAIN_SENTENCE, Math.round(mean + sd));
   const prose = sentences.filter((sentence) => sentence.blockKind === "paragraph");
 
   for (const sentence of prose) {
@@ -37,7 +40,16 @@ export const rhythm: Rule = ({ text, sentences, locks, preset, voice }) => {
       if (text.slice(previous.range.end, joint.range.start) !== ", ") continue;
       const left = text.slice(sentence.range.start, previous.range.end);
       if (TIES.test(left) || (left.match(/\(/g)?.length ?? 0) !== (left.match(/\)/g)?.length ?? 0)) continue;
-      if (!isClause(terms.slice(i + 1)) || !terms.slice(0, i).some(isFiniteVerb)) continue;
+      if (!isClause(terms.slice(i + 1)) || !endsInClause(terms.slice(0, i), text)) continue;
+      // "It has no menu, so it is hard to use, and no search": the end still hangs on "has".
+      const hangs = terms.some((term, at) =>
+        at > i + 1 && term.lower === "and" && text.slice(terms[at - 1].range.end, term.range.start) === ", " &&
+        endsInClause(terms.slice(i + 1, at), text) && !isClause(terms.slice(at + 1)));
+      if (hangs) continue;
+      // "I saw two things: this, and that" needs both halves.
+      if (left.includes(":")) continue;
+      // "I saw your post, and that you are hiring" still hangs on "saw".
+      if (terms[i + 1].lower === "that" && (terms[i + 2].tags.has("Pronoun") || !isFiniteVerb(terms[i + 2]))) continue;
       const distance = Math.abs(i - middle);
       if (best === null || distance < best.distance) best = { at: i, distance };
     }

@@ -44,6 +44,8 @@ const NOT_A_SUBJECT = new Set([
 ]);
 
 export function isFiniteVerb(term: Term): boolean {
+  // The tagger reads "help content" as a verb.
+  if (term.lower === "content") return false;
   if (term.tags.has("Copula") || term.tags.has("Modal") || term.tags.has("Auxiliary")) return true;
   if (term.tags.has("Gerund") || term.tags.has("Participle")) return false;
   return term.tags.has("PastTense") || term.tags.has("PresentTense");
@@ -61,6 +63,26 @@ export function isClause(terms: Term[]): boolean {
     if (isFiniteVerb(terms[i]) && terms[i + 1]?.lower !== "by") return true;
   }
   return false;
+}
+
+/** Whether the words since the last comma hold a verb, so what follows is not the end of a list. */
+export function endsInClause(terms: Term[], text: string): boolean {
+  const last = terms.at(-1);
+  if (last === undefined) return false;
+  const comma = text.slice(terms[0].range.start, last.range.end).lastIndexOf(", ");
+  if (comma === -1) return terms.some(isFiniteVerb);
+  const part = terms.filter((term) => term.range.start > terms[0].range.start + comma);
+  return part.length > 2 && part.some(isFiniteVerb);
+}
+
+/** The noun a phrase starting at `from` is about: "tool" in "online booking tool on the site". */
+export function headNoun(terms: Term[], from: number): Term | null {
+  let last: Term | null = null;
+  for (const term of terms.slice(from)) {
+    if (term.tags.has("Noun")) last = term;
+    else if (last !== null || !(term.tags.has("Adjective") || term.tags.has("Gerund"))) break;
+  }
+  return last;
 }
 
 export function termsWithin(sentence: Sentence, range: Range): Term[] {
