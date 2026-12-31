@@ -1,6 +1,6 @@
 "use client";
 
-import { HouseIcon, SearchIcon } from "lucide-react";
+import { HouseIcon, SearchIcon, TerminalIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCommandCenter } from "@/components/commands/command-center";
@@ -93,6 +93,19 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               </NavItem>
             );
           })}
+        </ul>
+        <h2 id="nav-connect" className="signal-label px-2.5 pt-6 pb-3">
+          Connect
+        </h2>
+        <ul aria-labelledby="nav-connect" className="grid gap-px">
+          <NavItem href="/agents" current={pathname === "/agents"} onNavigate={onNavigate}>
+            <TerminalIcon
+              aria-hidden
+              className={`size-4 ${pathname === "/agents" ? "" : "text-muted-foreground"}`}
+            />
+            Use with agents
+            <Hint>G A</Hint>
+          </NavItem>
         </ul>
       </nav>
     </div>

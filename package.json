@@ -10,20 +10,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings 0"
+    "lint": "eslint --max-warnings 0",
+    "mcp:stdio": "node mcp/stdio.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "compromise": "^14.22.1",
     "lucide-react": "^1.97.0",
+    "mcp-handler": "^2.6.0",
     "next": "16.5.3",
     "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "^3.7.3"
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -8,6 +8,7 @@ import {
   MonitorIcon,
   MoonIcon,
   SunIcon,
+  TerminalIcon,
   WrenchIcon,
 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -88,6 +89,7 @@ function PaletteBody({
               hint: index < 9 ? `G ${index + 1}` : undefined,
               run: go(moduleHref(entry)),
             })),
+            { label: "Use with agents", icon: TerminalIcon, hint: "G A", run: go("/agents") },
           ]}
         />
         <Group

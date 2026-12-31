@@ -32,7 +32,8 @@ function NavigationSheet() {
 export function TopStrip() {
   const { openCommands } = useCommandCenter();
   const pathname = usePathname();
-  const place = pathname === "/" ? "Home" : findModule(pathname)?.name;
+  const place =
+    pathname === "/" ? "Home" : pathname === "/agents" ? "Use with agents" : findModule(pathname)?.name;
   return (
     <header className="@container/top sticky top-0 z-40 shrink-0 border-b border-rule bg-background">
       <div className="flex h-12 items-center gap-2 px-3 @3xl/top:px-6">
