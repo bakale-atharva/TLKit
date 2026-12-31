@@ -21,11 +21,16 @@ import {
   type Preset,
 } from "@/modules/humanizer/engine";
 import { PRESETS } from "@/modules/humanizer/profile/presets";
+import { DEFAULT_VOICE } from "@/modules/humanizer/profile/default";
+import type { VoiceProfile } from "@/modules/humanizer/profile/types";
+import { leanOn } from "@/modules/humanizer/profile/learn";
+import { useVoiceProfile, type StoredVoice } from "@/modules/humanizer/profile/store";
 import { FigureStrip } from "./figure-strip";
 import { FlagRows } from "./flag-rows";
 import { PresetControl } from "./preset-control";
 import { ResultPane } from "./result-pane";
 import { SignalBand } from "./signal-band";
+import { VoicePanel } from "./voice-panel";
 
 const SAMPLE_TEXT =
   "In today's world, it is important to note that our toolkit is not just fast but also reliable. Moreover, teams are leveraging cutting-edge scripts in order to streamline their builds and foster better habits. The release processed 1,240 checks on 3 May 2026, highlighting the pivotal role of plain rules.\n\nStudies show that teams who utilize simple defaults do not miss deadlines as often. It is a testament to restraint.";
@@ -60,6 +65,9 @@ function isTyping(target: EventTarget | null): boolean {
 
 export function HumanizerWorkspace() {
   const singleKeys = useSingleKeys();
+  const storedVoice = useVoiceProfile();
+  const effectiveVoice =
+    storedVoice.source === "custom" ? leanOn(storedVoice.profile, DEFAULT_VOICE) : DEFAULT_VOICE;
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastG = useRef(-Infinity);
@@ -88,7 +96,11 @@ export function HumanizerWorkspace() {
     : runtimeError;
 
   const runHumanize = useCallback(
-    (source: string = text, nextPreset: Preset = preset) => {
+    (
+      source: string = text,
+      nextPreset: Preset = preset,
+      nextVoice: VoiceProfile = effectiveVoice,
+    ) => {
       if (source.trim().length === 0) {
         setEmptyError(true);
         setAnnouncement("Paste text first before running humanizer.");
@@ -101,7 +113,7 @@ export function HumanizerWorkspace() {
         return;
       }
       try {
-        const result = humanize(source, { preset: nextPreset });
+        const result = humanize(source, { preset: nextPreset, profile: nextVoice });
         const applied = applyEdits(source, result.edits);
         setRuntimeError(null);
         setRun({
@@ -129,13 +141,21 @@ export function HumanizerWorkspace() {
         });
       }
     },
-    [preset, text],
+    [effectiveVoice, preset, text],
   );
 
   function onPresetChange(next: Preset) {
     setPreset(next);
     if (text.trim().length > 0 && text.length <= MAX_CHARACTERS && run !== null) {
       runHumanize(text, next);
+    }
+  }
+
+  function onVoiceChange(nextStored: StoredVoice) {
+    if (text.trim().length > 0 && text.length <= MAX_CHARACTERS && run !== null) {
+      const nextVoice =
+        nextStored.source === "custom" ? leanOn(nextStored.profile, DEFAULT_VOICE) : DEFAULT_VOICE;
+      runHumanize(text, preset, nextVoice);
     }
   }
 
@@ -296,7 +316,8 @@ export function HumanizerWorkspace() {
               <p className="text-[13px] text-muted-foreground">{note}</p>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <VoicePanel stored={storedVoice} onVoiceChange={onVoiceChange} />
             <Button
               type="button"
               variant="outline"
