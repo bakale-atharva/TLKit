@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, use, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, Suspense, use, useEffect, useMemo, useRef, useState } from "react";
 import { readShortcut } from "@/lib/shortcuts";
 import { useSingleKeys } from "@/lib/single-keys";
 import { moduleHref, MODULES } from "@/modules/registry";
@@ -103,10 +103,12 @@ export function CommandCenter({ children }: { children: React.ReactNode }) {
         onOpenChange={(open) => setPanel(open ? "commands" : null)}
         onShowShortcuts={() => setPanel("shortcuts")}
       />
-      <ShortcutsSheet
-        open={panel === "shortcuts"}
-        onOpenChange={(open) => setPanel(open ? "shortcuts" : null)}
-      />
+      <Suspense fallback={null}>
+        <ShortcutsSheet
+          open={panel === "shortcuts"}
+          onOpenChange={(open) => setPanel(open ? "shortcuts" : null)}
+        />
+      </Suspense>
     </CommandCenterContext>
   );
 }

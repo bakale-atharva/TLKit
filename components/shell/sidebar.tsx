@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCommandCenter } from "@/components/commands/command-center";
 import { CommandKeys, Hint } from "@/components/ui/kbd";
 import { MODULES, moduleHref } from "@/modules/registry";
+import { AccountControls } from "./account-controls";
 import { Wordmark } from "./mark";
 
 function NavItem({
@@ -108,6 +109,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </NavItem>
         </ul>
       </nav>
+      <AccountControls variant="sidebar" />
     </div>
   );
 }
