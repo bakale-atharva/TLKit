@@ -14,6 +14,7 @@ import {
   type StoredVoice,
 } from "@/modules/humanizer/profile/store";
 import { exportVoiceProfile } from "@/modules/humanizer/profile/validate";
+import { useVoiceSync, VoiceSyncSection } from "./voice-sync";
 
 function countWords(text: string): number {
   return text.trim().length === 0 ? 0 : text.trim().split(/\s+/).length;
@@ -26,6 +27,7 @@ export function VoicePanel({
   stored: StoredVoice;
   onVoiceChange: (next: StoredVoice) => void;
 }) {
+  const sync = useVoiceSync();
   const [open, setOpen] = useState(false);
   const [samples, setSamples] = useState("");
   const [status, setStatus] = useState("");
@@ -61,6 +63,9 @@ export function VoicePanel({
         ? `Learned from ${learned.words} words (${learned.sentences} sentences). Leaning on the default voice until ${MIN_SAMPLE_WORDS} words. Samples discarded.`
         : `Learned from ${learned.words} words (${learned.sentences} sentences). Samples discarded.`,
     );
+    if (sync?.signedIn && !sync.hasConflict) {
+      void sync.pushProfile(learned);
+    }
     onVoiceChange(readStoredVoice());
   }
 
@@ -93,6 +98,9 @@ export function VoicePanel({
       setStatus(
         `Imported voice profile (${result.profile.words.toLocaleString("en-US")} words).`,
       );
+      if (sync?.signedIn && !sync.hasConflict) {
+        void sync.pushProfile(result.profile);
+      }
       onVoiceChange(readStoredVoice());
     } catch {
       setError("Could not read that file.");
@@ -103,6 +111,9 @@ export function VoicePanel({
     resetVoiceProfile();
     setError(null);
     setStatus("Reset to Atharva's default voice.");
+    if (sync?.signedIn) {
+      void sync.pushProfile(null);
+    }
     onVoiceChange({ profile: DEFAULT_VOICE, source: "default" });
   }
 
@@ -117,7 +128,7 @@ export function VoicePanel({
         <UserIcon aria-hidden />
         <span>Voice</span>
         <span className="data text-[11px] text-muted-foreground uppercase">
-          {source === "custom" ? "Custom" : "Default"}
+          {sync?.hasConflict ? "Conflict" : source === "custom" ? "Custom" : "Default"}
         </span>
       </Button>
 
@@ -261,6 +272,8 @@ export function VoicePanel({
               {status}
             </div>
           </div>
+
+          <VoiceSyncSection stored={stored} />
         </div>
       </OverlayContent>
     </Overlay>
