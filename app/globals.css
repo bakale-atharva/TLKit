@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";          /* optional */
 @import "shadcn/tailwind.css";     /* optional, if using shadcn */
+@import "@clerk/ui/themes/shadcn.css";
 
 @custom-variant dark (&:is(.dark *));
 
