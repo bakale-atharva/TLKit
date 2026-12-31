@@ -17,6 +17,7 @@ export type ShortcutAction =
   | { type: "prefix" }
   | { type: "home" }
   | { type: "agents" }
+  | { type: "privacy" }
   | { type: "tool"; index: number }
   | { type: "move"; step: 1 | -1 };
 
@@ -30,6 +31,7 @@ export function readShortcut(press: KeyPress): ShortcutAction | null {
   if (press.afterG) {
     if (key === "h") return { type: "home" };
     if (key === "a") return { type: "agents" };
+    if (key === "p") return { type: "privacy" };
     if (/^[1-9]$/.test(key)) return { type: "tool", index: Number(key) - 1 };
     return null;
   }

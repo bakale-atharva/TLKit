@@ -31,6 +31,7 @@ import { PresetControl } from "./preset-control";
 import { ResultPane } from "./result-pane";
 import { SignalBand } from "./signal-band";
 import { VoicePanel } from "./voice-panel";
+import { VoiceSyncProvider } from "./voice-sync";
 
 const SAMPLE_TEXT =
   "In today's world, it is important to note that our toolkit is not just fast but also reliable. Moreover, teams are leveraging cutting-edge scripts in order to streamline their builds and foster better habits. The release processed 1,240 checks on 3 May 2026, highlighting the pivotal role of plain rules.\n\nStudies show that teams who utilize simple defaults do not miss deadlines as often. It is a testament to restraint.";
@@ -317,7 +318,9 @@ export function HumanizerWorkspace() {
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <VoicePanel stored={storedVoice} onVoiceChange={onVoiceChange} />
+            <VoiceSyncProvider onVoiceChange={onVoiceChange}>
+              <VoicePanel stored={storedVoice} onVoiceChange={onVoiceChange} />
+            </VoiceSyncProvider>
             <Button
               type="button"
               variant="outline"

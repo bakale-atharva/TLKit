@@ -1,11 +1,12 @@
 "use client";
 
-import { HouseIcon, SearchIcon, TerminalIcon } from "lucide-react";
+import { HouseIcon, SearchIcon, ShieldCheckIcon, TerminalIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCommandCenter } from "@/components/commands/command-center";
 import { CommandKeys, Hint } from "@/components/ui/kbd";
 import { MODULES, moduleHref } from "@/modules/registry";
+import { AccountControls } from "./account-controls";
 import { Wordmark } from "./mark";
 
 function NavItem({
@@ -106,8 +107,17 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             Use with agents
             <Hint>G A</Hint>
           </NavItem>
+          <NavItem href="/privacy" current={pathname === "/privacy"} onNavigate={onNavigate}>
+            <ShieldCheckIcon
+              aria-hidden
+              className={`size-4 ${pathname === "/privacy" ? "" : "text-muted-foreground"}`}
+            />
+            Privacy
+            <Hint>G P</Hint>
+          </NavItem>
         </ul>
       </nav>
+      <AccountControls variant="sidebar" />
     </div>
   );
 }

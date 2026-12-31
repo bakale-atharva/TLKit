@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { CommandKeys, Hint } from "@/components/ui/kbd";
 import { Overlay, OverlayContent, OverlayTrigger } from "@/components/ui/overlay";
 import { findModule } from "@/modules/registry";
+import { AccountControls } from "./account-controls";
 import { SidebarContent } from "./sidebar";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -33,7 +34,17 @@ export function TopStrip() {
   const { openCommands } = useCommandCenter();
   const pathname = usePathname();
   const place =
-    pathname === "/" ? "Home" : pathname === "/agents" ? "Use with agents" : findModule(pathname)?.name;
+    pathname === "/"
+      ? "Home"
+      : pathname === "/agents"
+        ? "Use with agents"
+        : pathname === "/privacy"
+          ? "Privacy"
+          : pathname.startsWith("/sign-in")
+          ? "Sign in"
+          : pathname.startsWith("/sign-up")
+            ? "Create account"
+            : findModule(pathname)?.name;
   return (
     <header className="@container/top sticky top-0 z-40 shrink-0 border-b border-rule bg-background">
       <div className="flex h-12 items-center gap-2 px-3 @3xl/top:px-6">
@@ -49,6 +60,7 @@ export function TopStrip() {
         )}
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
+          <AccountControls variant="top" />
           <Button
             variant="outline"
             size="sm"

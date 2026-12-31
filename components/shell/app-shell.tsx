@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { CommandCenter } from "@/components/commands/command-center";
 import { SidebarContent } from "./sidebar";
 import { TopStrip } from "./top-strip";
@@ -14,10 +15,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex">
-          <SidebarContent />
+          <Suspense fallback={<div className="flex-1" />}>
+            <SidebarContent />
+          </Suspense>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <TopStrip />
+          <Suspense fallback={<header className="h-12 shrink-0 border-b border-rule bg-background" />}>
+            <TopStrip />
+          </Suspense>
           {/* Layout inside responds to this field's width (`@3xl/main:`), not the viewport's. */}
           <main id="main" tabIndex={-1} className="@container/main min-w-0 flex-1 outline-none">
             {children}
