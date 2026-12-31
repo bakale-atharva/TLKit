@@ -18,6 +18,7 @@ import {
 } from "@/modules/humanizer/engine";
 import { PRESETS } from "@/modules/humanizer/profile/presets";
 import { FigureStrip } from "./figure-strip";
+import { FlagRows } from "./flag-rows";
 import { PresetControl } from "./preset-control";
 import { ResultPane } from "./result-pane";
 import { SignalBand } from "./signal-band";
@@ -193,6 +194,8 @@ export function HumanizerWorkspace() {
           }
         />
       </div>
+
+      <FlagRows flags={current?.flags ?? []} hasRun={current !== null} />
     </div>
   );
 }
