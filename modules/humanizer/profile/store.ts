@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { DEFAULT_VOICE } from "./default.ts";
 import type { VoiceProfile } from "./types.ts";
+import { parseVoiceProfileJson, type ProfileValidationResult } from "./validate.ts";
 
 export const VOICE_STORAGE_KEY = "tlkit:voice-profile";
 const VOICE_CHANGED_EVENT = "tlkit:voice-profile-changed";
@@ -32,16 +33,8 @@ export function readStoredVoice(): StoredVoice {
     cachedEntry = DEFAULT_ENTRY;
     return cachedEntry;
   }
-  try {
-    const parsed = JSON.parse(raw) as VoiceProfile;
-    if (parsed !== null && typeof parsed === "object" && parsed.version === 1) {
-      cachedEntry = { profile: parsed, source: "custom" };
-      return cachedEntry;
-    }
-  } catch {
-    // Ignore unreadable storage and fall back to default.
-  }
-  cachedEntry = DEFAULT_ENTRY;
+  const checked = parseVoiceProfileJson(raw);
+  cachedEntry = checked.ok ? { profile: checked.profile, source: "custom" } : DEFAULT_ENTRY;
   return cachedEntry;
 }
 
@@ -56,6 +49,12 @@ export function saveVoiceProfile(profile: VoiceProfile): void {
   cachedRaw = raw;
   cachedEntry = { profile, source: "custom" };
   window.dispatchEvent(new Event(VOICE_CHANGED_EVENT));
+}
+
+export function importVoiceProfile(raw: string): ProfileValidationResult {
+  const checked = parseVoiceProfileJson(raw);
+  if (checked.ok) saveVoiceProfile(checked.profile);
+  return checked;
 }
 
 export function resetVoiceProfile(): void {
