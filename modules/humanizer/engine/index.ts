@@ -17,7 +17,7 @@ import { selectChanges } from "./select.ts";
 import type { Edit, Flag, Preset } from "./types.ts";
 import { sameFacts } from "./verify.ts";
 
-export { applyEdits } from "./edits.ts";
+export { applyEdits, type Placed } from "./edits.ts";
 export type { Edit, Flag, Preset } from "./types.ts";
 
 /** The most text the engine takes at once. */

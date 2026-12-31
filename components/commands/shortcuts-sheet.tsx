@@ -1,6 +1,7 @@
 "use client";
 
-import { CommandKeys } from "@/components/ui/kbd";
+import { usePathname } from "next/navigation";
+import { CommandKeys, HumanizeKeys } from "@/components/ui/kbd";
 import { Overlay, OverlayContent } from "@/components/ui/overlay";
 import { setSingleKeys, useSingleKeys } from "@/lib/single-keys";
 import { MODULES } from "@/modules/registry";
@@ -25,7 +26,10 @@ export function ShortcutsSheet({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const pathname = usePathname();
   const singleKeys = useSingleKeys();
+  const onHumanizer = pathname === "/tools/humanizer";
+
   return (
     <Overlay open={open} onOpenChange={onOpenChange}>
       <OverlayContent
@@ -46,8 +50,21 @@ export function ShortcutsSheet({
                 <CommandKeys />
               </Row>
               <Row label="Show this list">?</Row>
-              <Row label="Next row">J</Row>
-              <Row label="Previous row">K</Row>
+              {onHumanizer ? (
+                <>
+                  <Row label="Humanize text">
+                    <HumanizeKeys />
+                  </Row>
+                  <Row label="Next edit">J</Row>
+                  <Row label="Previous edit">K</Row>
+                  <Row label="Undo selected edit">U</Row>
+                </>
+              ) : (
+                <>
+                  <Row label="Next row">J</Row>
+                  <Row label="Previous row">K</Row>
+                </>
+              )}
               <Row label="Go home">G H</Row>
               {MODULES.slice(0, 9).map((entry, index) => (
                 <Row key={entry.slug} label={`Open ${entry.name}`}>
