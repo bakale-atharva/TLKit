@@ -28,7 +28,7 @@ export const PRESETS: Readonly<Record<Preset, PresetSettings>> = {
   },
   emails: {
     label: "Emails",
-    strength: 0.5,
+    strength: 0.8,
     contractions: true,
     formal: false,
     keepsGreetings: true,

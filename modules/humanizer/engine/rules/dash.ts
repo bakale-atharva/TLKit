@@ -17,6 +17,10 @@ export const dash: Rule = ({ text, sentences, locks, preset, voice }) => {
           range.start > sentence.range.start &&
           range.end < sentence.range.end &&
           !isLocked(range, locks) &&
+          // "Blue Door - Tours" is one name.
+          !(text.slice(range.start, range.end).trim() === "-" &&
+            /\p{Lu}[\p{L}'’]*$/u.test(text.slice(sentence.range.start, range.start)) &&
+            /^\p{Lu}/u.test(text.slice(range.end))) &&
           // "5 - 3" is arithmetic, and "Wait! - no" already has its punctuation.
           /[\p{L}\p{N}"”’)*_`]/u.test(text.charAt(range.start - 1)) &&
           !(/\d/.test(text.charAt(range.start - 1)) && /\d/.test(text.charAt(range.end))),

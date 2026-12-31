@@ -8,7 +8,9 @@ import { contrast } from "./rules/contrast.ts";
 import { dash } from "./rules/dash.ts";
 import { filler } from "./rules/filler.ts";
 import { findFlags } from "./rules/flags.ts";
+import { phrasing } from "./rules/phrasing.ts";
 import { rhythm } from "./rules/rhythm.ts";
+import { shapes } from "./rules/shapes.ts";
 import type { Rule } from "./rules/shared.ts";
 import { trailing } from "./rules/trailing.ts";
 import { vocabulary } from "./rules/vocabulary.ts";
@@ -26,7 +28,7 @@ export const MAX_CHARACTERS = 50_000;
 /** One edit can make room for another, so rules run until nothing changes. */
 const MAX_PASSES = 12;
 
-const RULES: readonly Rule[] = [filler, contrast, dash, trailing, vocabulary, rhythm, contraction];
+const RULES: readonly Rule[] = [filler, contrast, dash, trailing, vocabulary, phrasing, shapes, rhythm, contraction];
 
 export type Review = {
   flags: Flag[];

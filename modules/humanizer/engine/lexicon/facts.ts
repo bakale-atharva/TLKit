@@ -45,4 +45,6 @@ export const SAME_MEANING: readonly (readonly [RegExp, string])[] = [
   [/\bit should (?:also )?be noted that\b/gi, " "],
   [/\blast but not least\b/gi, " "],
   [/\bin the event that\b/gi, "if"],
+  [/\bdid not see (?:an?|any)\b/gi, "no"],
+  [/\b(no [^.,;:?!]{2,80}?),? (?:and|or) no\b/gi, "$1 or"],
 ];

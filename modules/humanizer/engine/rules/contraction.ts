@@ -8,7 +8,7 @@ export const contraction: Rule = ({ sentences, locks, preset, voice }) => {
   const used = sentences.reduce((sum, sentence) => sum + countContracted(sentence), 0);
   const needed = Math.min(
     open.length,
-    Math.round(voice.contractionRate * (open.length + used)) - used,
+    Math.ceil(voice.contractionRate * (open.length + used)) - used,
   );
   // Spread evenly, so they do not all land in the first paragraph.
   return Array.from({ length: Math.max(0, needed) }, (_, i) => {
