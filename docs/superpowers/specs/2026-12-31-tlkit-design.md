@@ -20,7 +20,7 @@ Chosen by the user:
 - The look follows their Datamatics design direction (Google Drive, `design-direction.md`). Its rules are hard constraints.
 
 My calls (correct any of these):
-- Next.js App Router, TypeScript, Tailwind v4, shadcn/ui (Base UI), Motion, next-themes, lucide-react, pnpm (the UI stack the design direction names). Tests use Node's built-in runner (`node --test`), not Vitest: Node runs TypeScript directly, so it needs no extra dependency. It covers logic in `.ts` files; screens are checked in a real browser. The website runs the engine in the browser. The only server route is the MCP endpoint. No database.
+- Next.js App Router, TypeScript, Tailwind v4, shadcn/ui (Base UI), Motion, next-themes, lucide-react, pnpm (the UI stack the design direction names). There are no automated tests: `pnpm lint` and `pnpm build` are the only gates, and finished work is tried in the real app. The website runs the engine in the browser. The only server route is the MCP endpoint. No database.
 - MCP uses `@modelcontextprotocol/server` v2 and `mcp-handler`, both checked against current docs.
 - Clerk for sign-in. The synced profile lives in Clerk's `unsafeMetadata`, which the browser can write (8KB limit per Clerk docs; we cap the profile at 6KB).
 - If Clerk keys are missing or Clerk is down, every tool still works and sign-in is simply hidden.
