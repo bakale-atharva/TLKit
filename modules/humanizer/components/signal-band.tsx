@@ -26,40 +26,33 @@ export function SignalBand({
           }}
         />
         {hasData && (
-          <svg
+          <div
             aria-hidden
-            viewBox={`0 0 ${slots} 100`}
-            preserveAspectRatio="none"
-            className="absolute inset-0 size-full text-foreground"
+            className={`relative flex size-full items-end gap-0.5 ${
+              slots > 1 ? "justify-between" : "justify-start"
+            }`}
           >
-            {before.map((words, index) => {
-              const height = Math.max(8, Math.round((words / peak) * 92));
+            {Array.from({ length: slots }, (_, index) => {
+              const b = before[index];
+              const a = after[index];
               return (
-                <rect
-                  key={`b-${index}`}
-                  x={index + 0.08}
-                  y={100 - height}
-                  width={0.38}
-                  height={height}
-                  fill="currentColor"
-                  opacity={0.55}
-                />
+                <span key={index} className="flex h-full items-end gap-[2px]">
+                  {b !== undefined && (
+                    <span
+                      className="w-[3px] bg-foreground opacity-55"
+                      style={{ height: `${Math.max(8, Math.round((b / peak) * 94))}%` }}
+                    />
+                  )}
+                  {a !== undefined && (
+                    <span
+                      className="w-[3px] bg-foreground"
+                      style={{ height: `${Math.max(8, Math.round((a / peak) * 94))}%` }}
+                    />
+                  )}
+                </span>
               );
             })}
-            {after.map((words, index) => {
-              const height = Math.max(8, Math.round((words / peak) * 92));
-              return (
-                <rect
-                  key={`a-${index}`}
-                  x={index + 0.52}
-                  y={100 - height}
-                  width={0.38}
-                  height={height}
-                  fill="currentColor"
-                />
-              );
-            })}
-          </svg>
+          </div>
         )}
       </div>
       <figcaption className="signal-label flex justify-between pt-2 text-[10px]">

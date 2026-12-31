@@ -53,7 +53,7 @@ export function PresetControl({
             className={`data h-9 px-3 text-[12px] uppercase transition-colors focus-visible:outline-1 focus-visible:outline-offset-[-2px] focus-visible:outline-ring ${
               index > 0 ? "border-border @xl/main:border-l" : ""
             } ${index >= 2 ? "border-t border-border @xl/main:border-t-0" : ""} ${
-              index === 1 ? "border-l border-border" : ""
+              index % 2 === 1 ? "border-l border-border" : ""
             } ${
               selected
                 ? "inverted"

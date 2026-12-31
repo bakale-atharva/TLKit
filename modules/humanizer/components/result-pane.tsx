@@ -59,9 +59,9 @@ export function ResultPane({
           aria-pressed={isSelected}
           aria-label={`Edit ${index + 1} of ${edits.length}: ${snippet}, was ${edit.before}. ${edit.reasons.join("; ")}`}
           onClick={() => onSelect(isSelected ? null : edit.id)}
-          className={`inline cursor-pointer text-left align-baseline underline decoration-1 underline-offset-4 transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+          className={`inline cursor-pointer text-left align-baseline underline decoration-1 underline-offset-4 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring ${
             isSelected
-              ? "inverted no-underline"
+              ? "bg-foreground px-0.5 text-background no-underline"
               : "decoration-foreground hover:bg-tile"
           }`}
         >

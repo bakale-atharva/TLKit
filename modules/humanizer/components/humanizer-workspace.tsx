@@ -303,8 +303,17 @@ export function HumanizerWorkspace() {
               disabled={current === null}
               onClick={copyOutput}
             >
-              {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-              {copied ? "Copied" : "Copy"}
+              {copied && current !== null ? (
+                <>
+                  <CheckIcon aria-hidden />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <CopyIcon aria-hidden />
+                  Copy
+                </>
+              )}
             </Button>
             <Button
               type="button"
