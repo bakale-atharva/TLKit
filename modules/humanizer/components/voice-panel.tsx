@@ -14,7 +14,7 @@ import {
   type StoredVoice,
 } from "@/modules/humanizer/profile/store";
 import { exportVoiceProfile } from "@/modules/humanizer/profile/validate";
-import { useVoiceSync, VoiceSyncSection } from "./voice-sync";
+import { useVoiceSync, VoiceSyncConflict, VoiceSyncSection } from "./voice-sync";
 
 function countWords(text: string): number {
   return text.trim().length === 0 ? 0 : text.trim().split(/\s+/).length;
@@ -139,6 +139,7 @@ export function VoicePanel({
         className="max-w-md"
       >
         <div className="min-h-0 flex-1 overflow-y-auto">
+          <VoiceSyncConflict stored={stored} />
           <div className="p-4">
             <div className="flex items-center justify-between gap-3">
               <span className="signal-label">

@@ -15,8 +15,29 @@ import {
 import type { VoiceProfile } from "@/modules/humanizer/profile/types";
 import { MAX_PROFILE_BYTES, validateVoiceProfile } from "@/modules/humanizer/profile/validate";
 
+function sameTable(
+  a: Partial<Record<string, number>>,
+  b: Partial<Record<string, number>>,
+): boolean {
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const key of keys) {
+    if ((a[key] ?? 0) !== (b[key] ?? 0)) return false;
+  }
+  return true;
+}
+
 function sameProfile(a: VoiceProfile, b: VoiceProfile): boolean {
-  return JSON.stringify(a) === JSON.stringify(b);
+  return (
+    a.version === b.version &&
+    a.words === b.words &&
+    a.sentences === b.sentences &&
+    a.sentenceLength.mean === b.sentenceLength.mean &&
+    a.sentenceLength.sd === b.sentenceLength.sd &&
+    a.contractionRate === b.contractionRate &&
+    a.dashRate === b.dashRate &&
+    sameTable(a.openers, b.openers) &&
+    sameTable(a.plainWords, b.plainWords)
+  );
 }
 
 function byteLength(value: unknown): number {
@@ -152,6 +173,59 @@ export function VoiceSyncProvider({
   );
 }
 
+export function VoiceSyncConflict({ stored }: { stored: StoredVoice }) {
+  const sync = useVoiceSync();
+  if (!CLERK_ENABLED || sync === null || !sync.signedIn || !sync.isLoaded || !sync.hasConflict) {
+    return null;
+  }
+  const localProfile = stored.source === "custom" ? stored.profile : null;
+  if (localProfile === null || sync.remoteProfile === null) return null;
+
+  return (
+    <div className="border-b border-rule p-4">
+      <div className="border border-foreground p-3">
+        <p className="text-[14px] font-medium">Choose which voice profile to keep</p>
+        <p className="mt-1 text-[13px] text-muted-foreground">
+          This browser and your account hold different profiles.
+        </p>
+        <dl className="mt-3 grid grid-cols-2 gap-2 text-[12px] text-muted-foreground">
+          <div>
+            <dt className="signal-label">This browser</dt>
+            <dd className="data mt-1 text-foreground">
+              {localProfile.words}W · {localProfile.sentences}S
+            </dd>
+          </div>
+          <div>
+            <dt className="signal-label">Account</dt>
+            <dd className="data mt-1 text-foreground">
+              {sync.remoteProfile.words}W · {sync.remoteProfile.sentences}S
+            </dd>
+          </div>
+        </dl>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button
+            type="button"
+            size="sm"
+            disabled={sync.busy}
+            onClick={() => void sync.pushProfile(localProfile)}
+          >
+            Keep browser
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={sync.busy}
+            onClick={sync.acceptRemote}
+          >
+            Use account
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function VoiceSyncSection({ stored }: { stored: StoredVoice }) {
   const sync = useVoiceSync();
   if (!CLERK_ENABLED) return null;
@@ -199,43 +273,10 @@ export function VoiceSyncSection({ stored }: { stored: StoredVoice }) {
           </p>
         )}
 
-        {sync.hasConflict && localProfile !== null && sync.remoteProfile !== null && (
-          <div className="border border-foreground p-3">
-            <p className="text-[14px] font-medium">Choose which voice profile to keep</p>
-            <dl className="mt-2 grid grid-cols-2 gap-2 text-[12px] text-muted-foreground">
-              <div>
-                <dt className="signal-label">This browser</dt>
-                <dd className="data mt-1 text-foreground">
-                  {localProfile.words}W · {localProfile.sentences}S
-                </dd>
-              </div>
-              <div>
-                <dt className="signal-label">Account</dt>
-                <dd className="data mt-1 text-foreground">
-                  {sync.remoteProfile.words}W · {sync.remoteProfile.sentences}S
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button
-                type="button"
-                size="sm"
-                disabled={sync.busy}
-                onClick={() => void sync.pushProfile(localProfile)}
-              >
-                Keep browser
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={sync.busy}
-                onClick={sync.acceptRemote}
-              >
-                Use account
-              </Button>
-            </div>
-          </div>
+        {sync.hasConflict && (
+          <p className="data text-[11px] text-foreground uppercase">
+            Account sync · Resolve conflict above
+          </p>
         )}
 
         {!sync.hasConflict && localProfile !== null && sync.remoteProfile === null && (
