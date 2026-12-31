@@ -86,6 +86,12 @@ export function ResultPane({
         )}
       </div>
 
+      {output !== null && edits.length === 0 && (
+        <div className="border-b border-border px-3 py-2.5 text-[13px] text-muted-foreground @3xl/main:px-6">
+          No edits made. This prose already reads cleanly under this preset.
+        </div>
+      )}
+
       {output !== null && edits.length > 0 && (
         <div
           aria-live="polite"
@@ -116,6 +122,7 @@ export function ResultPane({
                   variant="outline"
                   size="sm"
                   aria-label="Previous edit"
+                  aria-keyshortcuts="k"
                   onClick={() => onStep(-1)}
                 >
                   <ChevronLeftIcon aria-hidden />
@@ -126,6 +133,7 @@ export function ResultPane({
                   variant="outline"
                   size="sm"
                   aria-label="Next edit"
+                  aria-keyshortcuts="j"
                   onClick={() => onStep(1)}
                 >
                   <ChevronRightIcon aria-hidden />
@@ -135,6 +143,7 @@ export function ResultPane({
                   type="button"
                   variant="outline"
                   size="sm"
+                  aria-keyshortcuts="u"
                   onClick={() => onUndo(selected.id)}
                 >
                   <Undo2Icon aria-hidden />

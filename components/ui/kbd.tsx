@@ -22,8 +22,18 @@ export function Hint({
   );
 }
 
+function isApple(mounted: boolean): boolean {
+  return !mounted || /Mac|iPhone|iPad/.test(navigator.userAgent);
+}
+
 /** `⌘K` on Apple devices, `Ctrl K` elsewhere. */
 export function CommandKeys() {
   const mounted = useMounted();
-  return mounted && !/Mac|iPhone|iPad/.test(navigator.userAgent) ? "Ctrl K" : "⌘K";
+  return isApple(mounted) ? "⌘K" : "Ctrl K";
+}
+
+/** `⌘↵` on Apple devices, `Ctrl ↵` elsewhere. */
+export function HumanizeKeys() {
+  const mounted = useMounted();
+  return isApple(mounted) ? "⌘↵" : "Ctrl ↵";
 }

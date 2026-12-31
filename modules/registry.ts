@@ -15,7 +15,7 @@ export const MODULES: readonly ToolModule[] = [
     code: "HUM",
     name: "Humanizer",
     description: "Edits stiff text to sound like you, keeps your facts and shows every change.",
-    status: "in progress",
+    status: "ready",
   },
 ];
 
