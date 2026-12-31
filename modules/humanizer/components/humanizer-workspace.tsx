@@ -12,7 +12,9 @@ import {
   type Preset,
 } from "@/modules/humanizer/engine";
 import { PRESETS } from "@/modules/humanizer/profile/presets";
+import { FigureStrip } from "./figure-strip";
 import { PresetControl } from "./preset-control";
+import { SignalBand } from "./signal-band";
 
 type RunState = {
   source: string;
@@ -51,6 +53,22 @@ export function HumanizerWorkspace() {
         code="HUM"
         meta={`${padCount(sentenceCount)} SENTENCES · ${padCount(editCount)} EDITS`}
       />
+
+      <SignalBand
+        before={current?.stats.sentencesBefore ?? []}
+        after={current?.stats.sentencesAfter ?? []}
+      />
+
+      <div className="mt-4">
+        <FigureStrip
+          sentences={sentenceCount}
+          edits={editCount}
+          flags={current?.flags.length ?? 0}
+          facts={current?.stats.facts ?? 0}
+          factsKept={current?.stats.factsKept ?? true}
+          hasRun={current !== null}
+        />
+      </div>
 
       <div className="px-3 @3xl/main:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3 py-4">
